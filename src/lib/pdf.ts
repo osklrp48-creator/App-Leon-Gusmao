@@ -14,7 +14,7 @@ let logoCache: string | null | undefined;
 async function loadLogo(): Promise<string | null> {
   if (logoCache !== undefined) return logoCache;
   try {
-    const res = await fetch("/brand/logo-fundo-claro.png");
+    const res = await fetch("/brand/logo-pdf.jpg");
     const blob = await res.blob();
     logoCache = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
@@ -46,7 +46,7 @@ class Writer {
     const logo = await loadLogo();
     if (logo) {
       // 900x501 -> mantém a proporção
-      this.doc.addImage(logo, "PNG", this.margin, this.y - 20, 108, 60);
+      this.doc.addImage(logo, "JPEG", this.margin, this.y - 20, 108, 60);
     }
     this.doc.setFont("helvetica", "bold");
     this.doc.setFontSize(15);
