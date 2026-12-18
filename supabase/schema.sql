@@ -21,6 +21,7 @@ create table if not exists public.profile (
   address text not null default '',
   city text not null default '',
   pix_key text not null default '',
+  monthly_goal numeric not null default 0,
   created_at timestamptz not null default now()
 );
 
@@ -124,6 +125,9 @@ create table if not exists public.clinical_records (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Colunas adicionadas depois da primeira versão (seguro rodar de novo).
+alter table public.profile add column if not exists monthly_goal numeric not null default 0;
 
 create index if not exists profile_user_idx on public.profile (user_id);
 create index if not exists patients_user_idx on public.patients (user_id);

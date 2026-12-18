@@ -1,34 +1,39 @@
 :root {
-  color-scheme: light only;
+  color-scheme: dark;
 
-  --pine: #0e3a34;
-  --pine-dark: #0a2b26;
-  --pine-tint: #d7e4e0;
-  --wine: #2f8a7e;
+  /* Modo escuro da marca: verde escuro + verde-água */
+  --cream: #0b2f2a; /* fundo da tela */
+  --white: #124640; /* superfície dos cartões */
+  --surface-2: #17524a;
+  --deep: #0e3a34;
+  --pine: #7cc4b8; /* cor de ação */
+  --pine-dark: #f2faf8; /* texto forte */
+  --pine-tint: #1a554c;
+  --wine: #8fd3c7; /* destaque em texto */
+  --wine-tint: rgba(124, 196, 184, 0.16);
   --aqua: #7cc4b8;
+  --aqua-deep: #3e9c90;
   --beige: #e8d9bf;
-  --wine-tint: #dcefeb;
-  --cream: #f7f2e8;
-  --white: #ffffff;
-  --ink: #1a2422;
-  --ink-soft: #52625c;
-  --ink-faint: #8a988f;
-  --line: #e6dccb;
-  --amber: #b5791a;
-  --amber-tint: #f8ecd8;
-  --green: #2f7a4f;
-  --green-tint: #e4f0e7;
-  --red: #b33a3a;
-  --red-tint: #f8e4e2;
+  --on-accent: #0b2f2a;
+  --ink: #eaf4f1;
+  --ink-soft: #a9ccc5;
+  --ink-faint: #79a39b;
+  --line: #22594f;
+  --amber: #e8b65a;
+  --amber-tint: rgba(232, 182, 90, 0.15);
+  --green: #82d3a4;
+  --green-tint: rgba(130, 211, 164, 0.14);
+  --red: #f08a80;
+  --red-tint: rgba(240, 138, 128, 0.14);
 
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --shadow-card: 0 1px 2px rgba(14, 58, 52, 0.06), 0 6px 20px rgba(14, 58, 52, 0.07);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.18), 0 8px 24px rgba(0, 0, 0, 0.16);
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -38,7 +43,7 @@
 }
 
 html {
-  color-scheme: light only;
+  color-scheme: dark;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -135,7 +140,7 @@ button {
   background: var(--white);
   border-top: 1px solid var(--line);
   padding-bottom: var(--safe-bottom);
-  box-shadow: 0 -2px 12px rgba(14, 58, 52, 0.06);
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.2);
 }
 
 .bottom-nav a {
@@ -192,7 +197,7 @@ button {
 
 .grid-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -285,12 +290,12 @@ button {
 
 .btn-primary {
   background: var(--pine);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .btn-accent {
-  background: var(--wine);
-  color: var(--white);
+  background: var(--aqua-deep);
+  color: #ffffff;
 }
 
 .btn-ghost {
@@ -393,8 +398,8 @@ button {
 }
 
 .pill-blue {
-  background: #e4edf8;
-  color: #2b5f9e;
+  background: rgba(124, 196, 184, 0.16);
+  color: #9fd8ce;
 }
 .pill-green {
   background: var(--green-tint);
@@ -478,7 +483,7 @@ button {
 .sheet-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(21, 30, 27, 0.45);
+  background: rgba(2, 14, 12, 0.6);
   z-index: 100;
   display: flex;
   align-items: flex-end;
@@ -525,7 +530,7 @@ button {
 .center-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(21, 30, 27, 0.45);
+  background: rgba(2, 14, 12, 0.6);
   z-index: 100;
   display: flex;
   align-items: center;
@@ -547,8 +552,8 @@ button {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: var(--pine-dark);
-  color: var(--white);
+  background: var(--deep);
+  color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -558,7 +563,7 @@ button {
 }
 
 .pin-screen h1 {
-  color: var(--white);
+  color: #ffffff;
   font-size: 24px;
 }
 
@@ -576,7 +581,7 @@ button {
 }
 
 .pin-dot.filled {
-  background: var(--white);
+  background: #ffffff;
 }
 
 .pin-dot.error {
@@ -596,7 +601,7 @@ button {
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.25);
   background: rgba(255, 255, 255, 0.06);
-  color: var(--white);
+  color: #ffffff;
   font-size: 22px;
   font-weight: 600;
   display: flex;
@@ -620,7 +625,7 @@ button {
   gap: 12px;
   align-items: flex-start;
   background: var(--pine);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .banner svg {
@@ -671,10 +676,10 @@ button {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: var(--wine);
-  color: var(--white);
+  background: var(--pine);
+  color: var(--on-accent);
   border: none;
-  box-shadow: 0 6px 18px rgba(166, 61, 92, 0.4);
+  box-shadow: 0 6px 18px rgba(124, 196, 184, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -741,8 +746,8 @@ button {
 }
 
 .toast {
-  background: var(--pine-dark);
-  color: var(--white);
+  background: var(--pine);
+  color: var(--on-accent);
   padding: 11px 18px;
   border-radius: 100px;
   font-size: 13px;
@@ -753,6 +758,7 @@ button {
 
 .toast.error {
   background: var(--red);
+  color: #2a0d0a;
 }
 
 /* ---------- Léon ---------- */
@@ -806,11 +812,11 @@ button {
 
 .week-strip button.selected {
   background: var(--pine);
-  color: var(--aqua);
+  color: var(--on-accent);
 }
 
 .week-strip button.selected .dn {
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .week-strip .dot {
@@ -843,7 +849,7 @@ button {
 .chip.active {
   background: var(--pine);
   border-color: var(--pine);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .progress {
@@ -855,7 +861,7 @@ button {
 
 .progress > div {
   height: 100%;
-  background: var(--wine);
+  background: var(--pine);
 }
 
 .record-field {
@@ -892,8 +898,8 @@ button {
 }
 
 .pain-scale button.active {
-  background: var(--wine);
-  color: var(--white);
+  background: var(--pine);
+  color: var(--on-accent);
 }
 
 .check-row {
@@ -921,3 +927,168 @@ button {
   font-size: 13px;
 }
 a.btn { text-decoration: none; }
+
+/* ---------- modo escuro: painel e calendário ---------- */
+
+.goal-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.goal-ring {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.goal-ring > div {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--pine-dark);
+}
+
+.goal-ring small {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.goal-card .k {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.goal-card .v {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--pine-dark);
+  margin-bottom: 6px;
+}
+
+.mini-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.mini-stats > div {
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.mini-stats span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--aqua);
+}
+
+.mini-stats b {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--pine-dark);
+  margin-top: 3px;
+}
+
+.month-cal {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 12px 12px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.month-cal .grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.month-cal .wd {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--aqua);
+  padding: 4px 0 6px;
+}
+
+.month-cal button {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 0 9px;
+  border-radius: 11px;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+.month-cal button.out {
+  color: var(--ink-faint);
+  opacity: 0.55;
+}
+
+.month-cal button.today {
+  color: var(--aqua);
+  font-weight: 700;
+}
+
+.month-cal button.has::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  margin-left: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--aqua);
+}
+
+.month-cal button.sel {
+  background: var(--pine);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.month-cal button.sel::after {
+  background: var(--on-accent);
+}
+
+.field {
+  min-width: 0;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+.field label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

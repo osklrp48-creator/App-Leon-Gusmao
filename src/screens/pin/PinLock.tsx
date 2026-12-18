@@ -62,7 +62,7 @@ export function PinLock() {
           </p>
         </div>
         <div className="stack" style={{ width: "100%", maxWidth: 280 }}>
-          <button className="btn btn-block" style={{ background: "#fff", color: "var(--pine-dark)" }} disabled={resetting} onClick={handleReset}>
+          <button className="btn btn-block" style={{ background: "#fff", color: "#0B2F2A" }} disabled={resetting} onClick={handleReset}>
             {resetting ? "Saindo..." : "Sair e entrar novamente"}
           </button>
           <button

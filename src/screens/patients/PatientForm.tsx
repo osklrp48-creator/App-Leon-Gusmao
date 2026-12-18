@@ -116,7 +116,7 @@ export function PatientForm({ patient, onClose, onCreated }: Props) {
             <input value={responsibleName} onChange={(e) => setResponsibleName(e.target.value)} />
           </div>
           <div className="field">
-            <label>Telefone do responsável</label>
+            <label>Tel. do responsável</label>
             <input value={responsiblePhone} onChange={(e) => setResponsiblePhone(maskPhone(e.target.value))} inputMode="tel" />
           </div>
         </div>

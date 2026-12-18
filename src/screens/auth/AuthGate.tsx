@@ -98,7 +98,7 @@ export function AuthGate() {
         />
         {error && <p style={{ color: "#f4b8c6", fontSize: 13 }}>{error}</p>}
         {info && <p style={{ color: "#bfe3c9", fontSize: 13 }}>{info}</p>}
-        <button className="btn btn-block" style={{ background: "#fff", color: "var(--pine-dark)" }} type="submit" disabled={loading}>
+        <button className="btn btn-block" style={{ background: "#fff", color: "#0B2F2A" }} type="submit" disabled={loading}>
           {loading ? "Aguarde..." : mode === "signin" ? "Entrar" : "Criar conta"}
         </button>
       </form>

@@ -121,7 +121,7 @@ async function mirrorAppointments(rows: Appointment[]) {
 }
 
 export const cloudRepo = {
-  profile: makeRepo<Profile>("profile"),
+  profile: makeRepo<Profile>("profile", ["monthlyGoal"]),
   patients: makeRepo<Patient>("patients", [], mirrorPatients),
   services: makeRepo<Service>("services", ["price", "durationMin"]),
   plans: makeRepo<Plan>("plans", ["price", "totalSessions"]),

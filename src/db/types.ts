@@ -142,6 +142,8 @@ export interface Profile {
   address: string;
   city: string;
   pixKey: string;
+  /** Meta de faturamento mensal (R$), mostrada no Painel. 0 = sem meta. */
+  monthlyGoal: number;
 }
 
 export interface Settings {
@@ -172,6 +174,7 @@ export const EMPTY_PROFILE: Omit<Profile, "id"> = {
   address: "",
   city: "Salvador - BA",
   pixKey: "",
+  monthlyGoal: 0,
 };
 
 // Horários de atendimento, a cada 30 minutos, das 06:00 às 21:00.

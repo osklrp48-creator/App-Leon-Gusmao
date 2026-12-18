@@ -1,18 +1,78 @@
 import { useState } from "react";
 import { PageHeader } from "../../components/PageHeader";
 import { CalendarIcon, ChevronDownIcon, ChevronLeftIcon, PlusIcon, SearchIcon } from "../../components/icons";
-import { addDaysISO, formatDateISOToBR, longDateLabel, todayISO, weekdayLabel } from "../../lib/format";
+import { addDaysISO, longDateLabel, monthLabel, toISODate, todayISO, weekdayLabel } from "../../lib/format";
 import { normalizeSearch } from "../../lib/search";
 import { AppointmentCard } from "./AppointmentCard";
 import { AppointmentForm } from "./AppointmentForm";
 import { useAgendaData } from "./useAgendaData";
 
-const WD = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const WD = ["S", "T", "Q", "Q", "S", "S", "D"];
 
 function startOfWeek(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   const dow = new Date(y, m - 1, d).getDay(); // semana começa na segunda
   return addDaysISO(iso, dow === 0 ? -6 : 1 - dow);
+}
+
+function shiftMonth(iso: string, delta: number): string {
+  const [y, m] = iso.split("-").map(Number);
+  const d = new Date(y, m - 1 + delta, 1);
+  return toISODate(d);
+}
+
+function MonthCalendar({
+  selected,
+  today,
+  countByDay,
+  onSelect,
+}: {
+  selected: string;
+  today: string;
+  countByDay: Map<string, number>;
+  onSelect: (d: string) => void;
+}) {
+  const month = selected.slice(0, 7);
+  const first = `${month}-01`;
+  const gridStart = startOfWeek(first);
+  // 6 semanas cobrem qualquer mês; corta a última se ela for toda do mês seguinte.
+  let days = Array.from({ length: 42 }, (_, i) => addDaysISO(gridStart, i));
+  if (!days.slice(35).some((d) => d.startsWith(month))) days = days.slice(0, 35);
+
+  return (
+    <div className="month-cal">
+      <div className="row-between" style={{ marginBottom: 6 }}>
+        <button className="icon-btn" onClick={() => onSelect(shiftMonth(selected, -1))} aria-label="Mês anterior">
+          <ChevronLeftIcon />
+        </button>
+        <span style={{ fontWeight: 700, color: "var(--pine-dark)" }}>{monthLabel(month)}</span>
+        <button className="icon-btn" onClick={() => onSelect(shiftMonth(selected, 1))} aria-label="Próximo mês">
+          <ChevronLeftIcon style={{ transform: "rotate(180deg)" }} />
+        </button>
+      </div>
+      <div className="grid">
+        {WD.map((w, i) => (
+          <span key={i} className="wd">
+            {w}
+          </span>
+        ))}
+        {days.map((d) => (
+          <button
+            key={d}
+            className={[
+              d === selected ? "sel" : "",
+              d === today ? "today" : "",
+              d.startsWith(month) ? "" : "out",
+              countByDay.get(d) ? "has" : "",
+            ].join(" ")}
+            onClick={() => onSelect(d)}
+          >
+            {Number(d.slice(8, 10))}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function Agenda() {
@@ -25,8 +85,6 @@ export function Agenda() {
 
   if (data.loading) return null;
 
-  const weekStart = startOfWeek(selected);
-  const days = Array.from({ length: 7 }, (_, i) => addDaysISO(weekStart, i));
   const active = data.appointments.filter((a) => a.status !== "Cancelado");
   const countByDay = new Map<string, number>();
   for (const a of active) countByDay.set(a.date, (countByDay.get(a.date) ?? 0) + 1);
@@ -99,31 +157,7 @@ export function Agenda() {
       {header}
       {searchBox}
 
-      <div className="row-between">
-        <button className="icon-btn" onClick={() => setSelected(addDaysISO(selected, -7))} aria-label="Semana anterior">
-          <ChevronLeftIcon />
-        </button>
-        <span style={{ fontWeight: 600, fontSize: 13.5, color: "var(--ink-soft)" }}>
-          {formatDateISOToBR(days[0]).slice(0, 5)} a {formatDateISOToBR(days[6])}
-        </span>
-        <button className="icon-btn" onClick={() => setSelected(addDaysISO(selected, 7))} aria-label="Próxima semana">
-          <ChevronLeftIcon style={{ transform: "rotate(180deg)" }} />
-        </button>
-      </div>
-
-      <div className="week-strip">
-        {days.map((d, i) => (
-          <button
-            key={d}
-            className={`${d === selected ? "selected" : ""} ${d === today ? "today" : ""}`}
-            onClick={() => setSelected(d)}
-          >
-            <span className="wd">{WD[(i + 1) % 7]}</span>
-            <span className="dn">{d.slice(8, 10)}</span>
-            <span className={`dot ${countByDay.get(d) ? "" : "none"}`} />
-          </button>
-        ))}
-      </div>
+      <MonthCalendar selected={selected} today={today} countByDay={countByDay} onSelect={setSelected} />
 
       <div className="day-group-header">
         <span className="day-title">

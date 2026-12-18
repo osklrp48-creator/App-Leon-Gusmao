@@ -5,6 +5,7 @@ import { addDaysISO, currentMonthISO, greeting, longDateLabel, todayISO, weekday
 import { missingMonthlyCharges, planLabel, planUsage } from "../lib/logic";
 import { useExpenses } from "../lib/entityHooks";
 import { useMoneyVisibility } from "../lib/moneyVisibility";
+import { useProfile } from "../lib/useProfile";
 import { AppointmentCard } from "./agenda/AppointmentCard";
 import { AppointmentForm } from "./agenda/AppointmentForm";
 import { useAgendaData } from "./agenda/useAgendaData";
@@ -13,9 +14,10 @@ export function Dashboard() {
   const data = useAgendaData();
   const { data: expenses, loading: le } = useExpenses();
   const { hidden, toggle, fmt } = useMoneyVisibility();
+  const { profile, loading: lprof } = useProfile();
   const [showForm, setShowForm] = useState(false);
 
-  if (data.loading || le) return null;
+  if (data.loading || le || lprof) return null;
 
   const today = todayISO();
   const tomorrow = addDaysISO(today, 1);
@@ -32,6 +34,9 @@ export function Dashboard() {
   const toReceive = data.revenues.filter((r) => r.status === "Pendente").reduce((s, r) => s + r.value, 0);
   const spent = expenses.filter((e) => e.date.startsWith(month)).reduce((s, e) => s + e.value, 0);
   const doneThisMonth = data.appointments.filter((a) => a.status === "Realizado" && a.date.startsWith(month)).length;
+
+  const goal = profile.monthlyGoal || 0;
+  const pct = goal > 0 ? Math.min(100, Math.round((received / goal) * 100)) : 0;
 
   // Alertas
   const unconfirmed = data.appointments.filter((a) => a.date < today && a.status === "Agendado").length;
@@ -62,10 +67,10 @@ export function Dashboard() {
       <header className="app-header">
         <div className="row-between">
           <div className="brand-header">
-            <img src="/brand/logo-fundo-claro-simbolo.png" alt="" style={{ height: 38 }} />
+            <img src="/brand/logo-fundo-escuro-simbolo.png" alt="" style={{ height: 40 }} />
             <div>
-              <h1 style={{ fontSize: 21 }}>{greeting()}, Léon</h1>
-              <p style={{ fontSize: 12.5, color: "var(--ink-faint)" }}>
+              <h1 style={{ fontSize: 22 }}>{greeting()}, Léon</h1>
+              <p style={{ fontSize: 12.5, color: "var(--aqua)" }}>
                 {weekdayLabel(today)}, {longDateLabel(today)}
               </p>
             </div>
@@ -76,22 +81,39 @@ export function Dashboard() {
         </div>
       </header>
 
-      <div className="grid-2">
-        <div className="kpi-card green">
-          <div className="label">Recebido no mês</div>
-          <div className="value">{fmt(received)}</div>
+      <div className="goal-card">
+        <div
+          className="goal-ring"
+          style={{ background: `conic-gradient(var(--aqua) 0 ${goal > 0 ? pct : 0}%, var(--surface-2) ${goal > 0 ? pct : 0}% 100%)` }}
+        >
+          <div>
+            {goal > 0 ? (hidden ? "••" : `${pct}%`) : doneThisMonth}
+            <small>{goal > 0 ? "da meta" : doneThisMonth === 1 ? "sessão" : "sessões"}</small>
+          </div>
         </div>
-        <div className="kpi-card amber">
-          <div className="label">A receber</div>
-          <div className="value">{fmt(toReceive)}</div>
+        <div style={{ minWidth: 0 }}>
+          <p className="k">Recebido no mês</p>
+          <p className="v">{fmt(received)}</p>
+          <p className="k">A receber</p>
+          <p className="v" style={{ fontSize: 16, marginBottom: 0 }}>
+            {fmt(toReceive)}
+          </p>
+          {goal === 0 && (
+            <Link to="/perfil" className="link-btn" style={{ display: "inline-block", marginTop: 6, textDecoration: "none" }}>
+              Definir meta mensal
+            </Link>
+          )}
         </div>
-        <div className="kpi-card wine">
-          <div className="label">Despesas no mês</div>
-          <div className="value">{fmt(spent)}</div>
+      </div>
+
+      <div className="mini-stats">
+        <div>
+          <span>Despesas no mês</span>
+          <b>{fmt(spent)}</b>
         </div>
-        <div className="kpi-card">
-          <div className="label">Sessões no mês</div>
-          <div className="value">{doneThisMonth}</div>
+        <div>
+          <span>{goal > 0 ? "Sessões no mês" : "Atendimentos hoje"}</span>
+          <b>{goal > 0 ? doneThisMonth : todayList.length}</b>
         </div>
       </div>
 

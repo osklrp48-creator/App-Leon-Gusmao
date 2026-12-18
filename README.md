@@ -21,6 +21,8 @@ funciona também no computador, e os dados ficam sincronizados na nuvem
   de sessões (desconta a cada sessão realizada) e mensalidade (lança a
   cobrança de cada mês). Contas a receber, recebidos por forma de pagamento,
   despesas por categoria, **recibo em PDF numerado** e relatório mensal em PDF.
+- **Visual:** modo escuro no verde da marca, com Painel mostrando a meta mensal
+  em anel de progresso e Agenda com calendário do mês.
 - **Segurança:** login por e-mail e senha, PIN no aparelho com bloqueio
   automático em segundo plano, isolamento total por conta no banco (RLS),
   backup completo em arquivo.

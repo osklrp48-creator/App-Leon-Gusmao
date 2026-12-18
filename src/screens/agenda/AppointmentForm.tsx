@@ -214,7 +214,7 @@ export function AppointmentForm({ appointment, defaultDate, defaultPatientId, on
         </div>
 
         {!appointment && (
-          <div className="card" style={{ padding: 12, background: "var(--white)" }}>
+          <div className="card" style={{ padding: 12 }}>
             <label className="check-row">
               <input type="checkbox" checked={repeat} onChange={(e) => setRepeat(e.target.checked)} />
               <span>
