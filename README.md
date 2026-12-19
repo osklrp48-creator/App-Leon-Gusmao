@@ -40,14 +40,6 @@ funciona também no computador, e os dados ficam sincronizados na nuvem
 4. Em **Project Settings > Data API**, copie a **Project URL**. Em
    **Project Settings > API Keys**, copie a chave **anon / publishable**.
 
-5. Em **Authentication > URL Configuration**, coloque o endereço do app
-   publicado em **Site URL** e adicione `https://SEU-APP.vercel.app/**` em
-   **Redirect URLs**. É para onde o link de "Esqueci minha senha" leva.
-6. O e-mail padrão do Supabase só entrega para e-mails da equipe do projeto.
-   Para o "Esqueci minha senha" chegar ao Léon, convide o e-mail dele em
-   **Organization > Team** ou configure um SMTP próprio em
-   **Authentication > Emails > SMTP Settings**.
-
 ## 2. Publicar (Vercel)
 
 1. Em [vercel.com](https://vercel.com), **Add New > Project** e importe este
