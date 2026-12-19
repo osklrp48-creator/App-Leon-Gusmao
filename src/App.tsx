@@ -7,7 +7,6 @@ import { ToastProvider } from "./contexts/ToastContext";
 import { ensureSettings } from "./db/db";
 import { seedDefaultServices } from "./lib/cloudRepo";
 import { AuthGate } from "./screens/auth/AuthGate";
-import { NewPassword } from "./screens/auth/NewPassword";
 import { PinLock } from "./screens/pin/PinLock";
 import { PinSetup } from "./screens/pin/PinSetup";
 import { Dashboard } from "./screens/Dashboard";
@@ -22,7 +21,7 @@ import { Settings } from "./screens/Settings";
 import { More } from "./screens/More";
 
 function Gate() {
-  const { session, loading: authLoading, recovering } = useAuth();
+  const { session, loading: authLoading } = useAuth();
   const { onboardingDone, unlocked } = useLock();
 
   useEffect(() => {
@@ -34,7 +33,6 @@ function Gate() {
   }, [session?.user.id]);
 
   if (authLoading) return null;
-  if (recovering && session) return <NewPassword />;
   if (!session) return <AuthGate />;
   if (!onboardingDone) return <PinSetup />;
   if (!unlocked) return <PinLock />;
